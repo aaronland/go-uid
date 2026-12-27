@@ -23,6 +23,11 @@ func TestMultiUID(t *testing.T) {
 
 	m := NewMultiUID(ctx, str_id, int_id)
 
+	values, ok := m.Value().([]UID)
+	if !ok || len(values) != 2 || values[0] != str_id || values[1] != int_id {
+		t.Fatalf("expected the original UIDs in order, got %v", m.Value())
+	}
+
 	expected := "StringUID#testing Int64UID#10"
 
 	if m.String() != expected {
